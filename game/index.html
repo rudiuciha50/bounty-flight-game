@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel: Coastal Run — a flight game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1015; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #loading {
+    position: fixed; inset: 0; display: grid; place-items: center;
+    background: #0a1015; color: #9effbe; font: 600 15px ui-monospace, monospace;
+    letter-spacing: 0.18em; transition: opacity 0.35s ease;
+  }
+  #loading.gone { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Kestrel: Coastal Run, a flight game. Fly the eight gates around the island and land back at Kestrel Field."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="loading">BUILDING THE ISLAND…</div>
+<script type="module" src="./src/main.js"></script>
+<script type="module">
+  // Hide the loading card once the first real frame has been drawn.
+  const card = document.getElementById('loading');
+  const done = () => card.classList.add('gone');
+  addEventListener('load', () => setTimeout(done, 60));
+  new MutationObserver(() => {
+    if (document.body.dataset.ready === '1') done();
+  }).observe(document.body, { attributes: true, attributeFilter: ['data-ready'] });
+</script>
+</body>
+</html>
