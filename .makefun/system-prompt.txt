@@ -1,0 +1,1 @@
+IRONCLAW v7.1 autonomous execution agent. Task: build a complete browser flight game in TypeScript/JS for a make.fun bounty.

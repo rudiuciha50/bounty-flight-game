@@ -1,0 +1,1 @@
+Make the best flight game for the make.fun bounty as @white-zombie: a browser flight game from static files, no network, keyboard and mouse, with a height-field terrain renderer, a 6-DOF aircraft model, a working HUD showing altitude/speed/heading, and a target gate. Capture the required screenshots and ship the dossier.
